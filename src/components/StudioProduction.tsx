@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
-import { Check, Clapperboard, Download, ImagePlus, LoaderCircle, Plus, ShieldCheck, Trash2, X } from "lucide-react";
+import { Check, Clapperboard, Download, Film, ImagePlus, LoaderCircle, Plus, ShieldCheck, Trash2, X } from "lucide-react";
 import Image from "next/image";
 import { ProductionLocalDiagnostics } from "@/components/ProductionLocalDiagnostics";
 import { ProductionVideoEditor } from "@/components/ProductionVideoEditor";
