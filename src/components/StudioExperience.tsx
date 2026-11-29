@@ -14,6 +14,7 @@ import { StudioMfaGate, StudioMfaSettings } from "@/components/StudioMfa";
 import { StudioStaff } from "@/components/StudioStaff";
 import { StudioArtGallery } from "@/components/StudioArtGallery";
 import { StudioSocialLinks } from "@/components/StudioSocialLinks";
+import { StudioProduction } from "@/components/StudioProduction";
 import { parseYouTubeId, youtubeWatchUrl } from "@/lib/youtube";
 import { resolveStoryPublication } from "@/lib/studio-publishing";
 import { formatStudioFileSize, freePlanVideoSizeError } from "@/lib/studio-video-size";
@@ -29,7 +30,7 @@ type EpisodeForm = {
   duration: string; number: string; orientation: "landscape" | "portrait"; audioLanguage: MediaAudioLanguage; published: boolean;
 };
 type PlaylistForm = { id: string; title: string; description: string; order: string; published: boolean; episodeIds: string[] };
-type Section = "episodes" | "playlists" | "comments" | "characters" | "staff" | "socials" | "gallery";
+type Section = "episodes" | "playlists" | "comments" | "characters" | "staff" | "socials" | "gallery" | "production";
 type LoginMethod = "magic-link" | "passkey" | "authenticator";
 const qualities: VideoQuality[] = ["720p", "1080p", "4K"];
 const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
@@ -840,6 +841,7 @@ export function StudioExperience() {
           <button type="button" role="tab" aria-selected={section === "staff"} onClick={() => setSection("staff")}><Users size={16} />Staff</button>
           <button type="button" role="tab" aria-selected={section === "socials"} onClick={() => setSection("socials")}><Share2 size={16} />Social Links</button>
           <button type="button" role="tab" aria-selected={section === "gallery"} onClick={() => setSection("gallery")}><Images size={16} />Art Gallery</button>
+          <button type="button" role="tab" aria-selected={section === "production"} onClick={() => setSection("production")}><Film size={16} />Production Studio</button>
         </div>
         {loadingData && <p className="studio-loading" role="status"><LoaderCircle className="studio-spin" size={16} />Loading Studio…</p>}
 
@@ -1030,6 +1032,7 @@ export function StudioExperience() {
         {section === "staff" && <StudioStaff client={client} onNotice={reportStudioNotice} />}
         {section === "socials" && client && <StudioSocialLinks client={client} />}
         {section === "gallery" && client && <StudioArtGallery client={client} />}
+        {section === "production" && <StudioProduction />}
       </div>
     </main>
   );
