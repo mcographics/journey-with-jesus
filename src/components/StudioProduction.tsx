@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } f
 import { Check, Clapperboard, Download, Film, ImagePlus, LoaderCircle, Plus, ShieldCheck, Trash2, X } from "lucide-react";
 import Image from "next/image";
 import { ProductionLocalDiagnostics } from "@/components/ProductionLocalDiagnostics";
+import { ProductionVideoEditor } from "@/components/ProductionVideoEditor";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database, Json, ProductionJobStatus } from "@/lib/database.types";
 import { formatStudioError } from "@/lib/supabase/studio-upload";
@@ -109,11 +110,6 @@ export function StudioProduction({ client, ownerId }: StudioProductionProps) {
     () => [...(draft?.document.timeline ?? [])].sort((a, b) => a.startSeconds - b.startSeconds),
     [draft?.document.timeline],
   );
-  const activeClip = sortedClips.find((clip) => playheadSeconds >= clip.startSeconds && playheadSeconds < clip.startSeconds + clip.durationSeconds)
-    ?? (playheadSeconds >= timelineDuration && timelineDuration > 0 ? sortedClips.at(-1) : undefined);
-  const activeShot = activeClip ? draft?.document.shots.find((shot) => shot.id === activeClip.shotId) : undefined;
-  const activeReference = activeClip?.referenceId ? draft?.document.references.find((reference) => reference.id === activeClip.referenceId) : undefined;
-
   const updateDraft = useCallback((change: (current: Draft) => Draft) => {
     const current = draftRef.current;
     if (!current) return;
@@ -747,38 +743,33 @@ export function StudioProduction({ client, ownerId }: StudioProductionProps) {
             </article>)}
           </section>
 
-          <section className="mt-5 grid gap-4 rounded-lg border border-[var(--line)] p-4" aria-labelledby="production-timeline-title">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div><h3 id="production-timeline-title" className="flex items-center gap-2 text-lg"><Film size={18} />Timeline and preview</h3><p className="text-sm text-[var(--muted)]">A browser preview assembled from approved shots and attached reference media.</p></div>
-              <button type="button" className="button button-gold" disabled={busy || busyJobId !== null || approvedShotCount === 0} onClick={() => void createTimelineJob()}><Check size={16} />Request approved offline timeline</button>
-            </div>
-
-            <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.8fr)]">
-              <div className="grid content-start gap-3">
-                {!sortedClips.length && <p className="rounded border border-dashed border-[var(--line)] p-4 text-sm text-[var(--muted)]">The timeline is empty. Approve storyboard shots, request a preview job, and approve that job to assemble the local timeline.</p>}
-                {sortedClips.map((clip, index) => {
-                  const shot = draft.document.shots.find((item) => item.id === clip.shotId);
-                  const reference = clip.referenceId ? draft.document.references.find((item) => item.id === clip.referenceId) : undefined;
-                  return <div key={clip.id} className="grid gap-2 rounded border border-[var(--line)] p-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2"><strong className="text-sm text-[var(--gold)]">Clip {index + 1} · {formatDuration(clip.startSeconds)}</strong><div className="flex gap-2"><button type="button" className="text-xs underline" disabled={index === 0} onClick={() => moveClip(clip, -1)}>Move earlier</button><button type="button" className="text-xs underline" disabled={index === sortedClips.length - 1} onClick={() => moveClip(clip, 1)}>Move later</button><button type="button" className="text-xs underline" onClick={() => setPlayheadSeconds(clip.startSeconds)}>Preview</button></div></div>
-                    <p className="text-sm">{shot?.description || "Storyboard shot"}</p>
-                    <div className="grid gap-2 sm:grid-cols-3">
-                      <label className="grid gap-1 text-xs">Start (seconds)<input className="rounded border border-[var(--line)] bg-[var(--night)] p-2" type="number" min={0} max={3600} step={0.25} value={clip.startSeconds} onChange={(event) => editTimelineClip(clip.id, { startSeconds: Math.max(0, Math.min(3600, Number(event.target.value) || 0)) })} /></label>
-                      <label className="grid gap-1 text-xs">Duration (seconds)<input className="rounded border border-[var(--line)] bg-[var(--night)] p-2" type="number" min={1} max={600} step={0.5} value={clip.durationSeconds} onChange={(event) => editTimelineClip(clip.id, { durationSeconds: Math.max(1, Math.min(600, Number(event.target.value) || 1)) })} /></label>
-                      <label className="grid gap-1 text-xs">Preview media<select className="rounded border border-[var(--line)] bg-[var(--night)] p-2" value={clip.referenceId ?? ""} onChange={(event) => editTimelineClip(clip.id, { referenceId: event.target.value || null })}><option value="">Storyboard card</option>{draft.document.references.filter((item) => item.mimeType.startsWith("image/") || item.mimeType.startsWith("video/") || item.mimeType.startsWith("audio/") || item.mimeType === "application/pdf").map((item) => <option key={item.id} value={item.id}>{item.category}: {item.name}</option>)}</select></label>
-                    </div>
-                    {reference && signedUrls[reference.id] && <div className="h-28 max-w-sm overflow-hidden rounded bg-black/20">{renderReferencePreview(reference, signedUrls[reference.id])}</div>}
-                  </div>;
-                })}
-              </div>
-              <div className="grid content-start gap-3 rounded border border-[var(--line)] p-3">
-                <div className="flex flex-wrap items-center justify-between gap-2"><strong className="text-sm">Preview monitor</strong><button type="button" className="button border border-[var(--line)]" disabled={timelineDuration <= 0} onClick={() => { if (playheadSeconds >= timelineDuration) setPlayheadSeconds(0); setPreviewPlaying((value) => !value); }}>{previewPlaying ? "Pause" : "Play sequence"}</button></div>
-                <div className="grid aspect-video min-h-40 place-items-center overflow-hidden rounded bg-black/30 p-2">{activeClip ? activeReference ? renderReferencePreview(activeReference, signedUrls[activeReference.id]) : <div className="max-w-lg text-center"><p className="mb-2 text-xs uppercase tracking-widest text-[var(--gold)]">Storyboard preview</p><p className="text-sm">{activeShot?.description}</p></div> : <p className="text-sm text-[var(--muted)]">No active clip at this playhead position.</p>}</div>
-                <label className="grid gap-1 text-xs">Playhead · {formatDuration(playheadSeconds)} / {formatDuration(timelineDuration)}<input aria-label="Timeline playhead" type="range" min={0} max={Math.max(timelineDuration, 0.1)} step={0.1} value={Math.min(playheadSeconds, Math.max(timelineDuration, 0.1))} onChange={(event) => setPlayheadSeconds(Number(event.target.value))} /></label>
-                <div className="flex flex-wrap gap-1" aria-label="Timeline clip blocks">{sortedClips.map((clip, index) => <button key={clip.id} type="button" className="min-w-12 flex-1 rounded border border-[var(--line)] px-2 py-3 text-xs" style={{ flexGrow: Math.max(clip.durationSeconds, 1) }} aria-label={`Seek to clip ${index + 1}`} onClick={() => setPlayheadSeconds(clip.startSeconds)}>{index + 1} · {clip.durationSeconds}s</button>)}</div>
-              </div>
-            </div>
-          </section>
+          <ProductionVideoEditor
+            clips={sortedClips}
+            shots={draft.document.shots}
+            references={draft.document.references}
+            signedUrls={signedUrls}
+            playhead={playheadSeconds}
+            duration={timelineDuration}
+            playing={previewPlaying}
+            onSeek={setPlayheadSeconds}
+            onTogglePlay={() => { if (playheadSeconds >= timelineDuration) setPlayheadSeconds(0); setPreviewPlaying(value => !value); }}
+            onEdit={editTimelineClip}
+            onMove={moveClip}
+            onSplit={(clip, at) => {
+              const leftDuration = at - clip.startSeconds;
+              const rightDuration = clip.durationSeconds - leftDuration;
+              if (leftDuration < 0.25 || rightDuration < 0.25) return;
+              updateDraft(current => ({
+                ...current,
+                document: { ...current.document, timeline: current.document.timeline.flatMap(item => item.id === clip.id
+                  ? [{ ...item, durationSeconds: leftDuration }, { ...item, id: createId(), startSeconds: at, durationSeconds: rightDuration }]
+                  : [item]) },
+              }));
+            }}
+            onRequestTimeline={() => void createTimelineJob()}
+            canRequestTimeline={!busy && busyJobId === null && approvedShotCount > 0}
+            renderMedia={(reference, url) => renderReferencePreview(reference, url)}
+          />
 
           <ProductionLocalDiagnostics />
 
