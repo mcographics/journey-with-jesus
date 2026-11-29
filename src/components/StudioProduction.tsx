@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { Check, Clapperboard, Download, Film, ImagePlus, LoaderCircle, Plus, ShieldCheck, Trash2, X } from "lucide-react";
 import Image from "next/image";
+import { ProductionLocalDiagnostics } from "@/components/ProductionLocalDiagnostics";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database, Json, ProductionJobStatus } from "@/lib/database.types";
 import { formatStudioError } from "@/lib/supabase/studio-upload";
@@ -778,6 +779,8 @@ export function StudioProduction({ client, ownerId }: StudioProductionProps) {
               </div>
             </div>
           </section>
+
+          <ProductionLocalDiagnostics />
 
           <section className="mt-5 grid gap-3 rounded-lg border border-[var(--line)] p-4" aria-labelledby="production-workflow-title">
             <div className="flex flex-wrap items-start justify-between gap-2"><div><h3 id="production-workflow-title" className="text-lg">Automation jobs and checkpoints</h3><p className="text-sm text-[var(--muted)]">Each job stores its input snapshot, approval, status, result, and cost estimate with this private project.</p></div><span className="rounded border border-[var(--line)] px-3 py-2 text-sm">Paid budget guard · ${draft.document.budgetLimitUsd.toFixed(2)} · local step estimate $0.00</span></div>
