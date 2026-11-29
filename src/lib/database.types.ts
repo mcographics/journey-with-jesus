@@ -2,6 +2,9 @@ export type CommentStatus = "pending" | "approved" | "rejected";
 export type VideoQuality = "720p" | "1080p" | "4K";
 export type MediaAudioLanguage = "en" | "fr" | "es";
 export type VideoContentType = "video/mp4" | "video/webm" | "video/quicktime";
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+export type ProductionJobStatus = "awaiting_approval" | "queued" | "running" | "completed" | "cancelled" | "failed" | "blocked_by_budget";
+export type ProductionAdapterId = "browser-local" | "local-mac" | "remote-gpu" | "api";
 import type { SocialPlatform } from "./social-platforms";
 export type { SocialPlatform } from "./social-platforms";
 
@@ -75,6 +78,32 @@ export type Database = {
         Row: { playlist_id: string; episode_id: string; sort_order: number };
         Insert: { playlist_id: string; episode_id: string; sort_order?: number };
         Update: { sort_order?: number };
+        Relationships: [];
+      };
+      production_projects: {
+        Row: { id: string; owner_id: string; title: string; script: string; document: Json; created_at: string; updated_at: string };
+        Insert: { id?: string; owner_id: string; title: string; script?: string; document?: Json; created_at?: string; updated_at?: string };
+        Update: { title?: string; script?: string; document?: Json; updated_at?: string };
+        Relationships: [];
+      };
+      production_jobs: {
+        Row: {
+          id: string; project_id: string; owner_id: string; job_type: "assemble-timeline-preview"; provider: "browser-local";
+          status: ProductionJobStatus; approval_required: boolean; estimated_cost_usd: number; budget_limit_usd: number;
+          payload: Json; result: Json | null; error_message: string | null; approved_at: string | null;
+          cancel_requested_at: string | null; started_at: string | null; completed_at: string | null; created_at: string; updated_at: string;
+        };
+        Insert: {
+          id?: string; project_id: string; owner_id: string; job_type: "assemble-timeline-preview"; provider?: "browser-local";
+          status?: ProductionJobStatus; approval_required?: boolean; estimated_cost_usd?: number; budget_limit_usd?: number;
+          payload?: Json; result?: Json | null; error_message?: string | null; approved_at?: string | null;
+          cancel_requested_at?: string | null; started_at?: string | null; completed_at?: string | null; created_at?: string; updated_at?: string;
+        };
+        Update: {
+          status?: ProductionJobStatus; estimated_cost_usd?: number; budget_limit_usd?: number; payload?: Json;
+          result?: Json | null; error_message?: string | null; approved_at?: string | null; cancel_requested_at?: string | null;
+          started_at?: string | null; completed_at?: string | null; updated_at?: string;
+        };
         Relationships: [];
       };
     };

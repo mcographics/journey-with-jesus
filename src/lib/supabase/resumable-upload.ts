@@ -5,6 +5,16 @@ const BUCKET = "media-videos";
 const CHUNK_SIZE = 6 * 1024 * 1024;
 
 export async function uploadVideoResumable(client: SupabaseClient<Database>, file: File, objectPath: string, onProgress: (percent: number) => void): Promise<void> {
+  return uploadResumableStorageObject(client, BUCKET, file, objectPath, onProgress);
+}
+
+export async function uploadResumableStorageObject(
+  client: SupabaseClient<Database>,
+  bucket: string,
+  file: File,
+  objectPath: string,
+  onProgress: (percent: number) => void,
+): Promise<void> {
   const { data, error } = await client.auth.getSession();
   if (error || !data.session) throw new Error("Your Studio session expired. Sign in again.");
   const apiKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -15,7 +25,7 @@ export async function uploadVideoResumable(client: SupabaseClient<Database>, fil
   const endpoint = (match ? "https://" + match[1] + ".storage.supabase.co" : parsed.origin) + "/storage/v1/upload/resumable";
   const authHeaders = { authorization: "Bearer " + data.session.access_token, apikey: apiKey };
   const metadata = [
-    "bucketName " + btoa(BUCKET),
+    "bucketName " + btoa(bucket),
     "objectName " + btoa(objectPath),
     "contentType " + btoa(file.type || "video/mp4"),
     "cacheControl " + btoa("3600"),
