@@ -1032,7 +1032,7 @@ export function StudioExperience() {
         {section === "staff" && <StudioStaff client={client} onNotice={reportStudioNotice} />}
         {section === "socials" && client && <StudioSocialLinks client={client} />}
         {section === "gallery" && client && <StudioArtGallery client={client} />}
-        {section === "production" && <StudioProduction />}
+        {section === "production" && client && <StudioProduction client={client} ownerId={session?.user.id ?? null} />}
       </div>
     </main>
   );
