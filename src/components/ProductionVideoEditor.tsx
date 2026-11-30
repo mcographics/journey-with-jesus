@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import { Pause, Play, Scissors, ZoomIn, ZoomOut } from "lucide-react";
-import type { ProductionReference, ProductionShot, TimelineClip } from "@/lib/production-workflow";
+import { MIN_TIMELINE_CLIP_SECONDS, type ProductionReference, type ProductionShot, type TimelineClip } from "@/lib/production-workflow";
 
 type Props = {
   clips: TimelineClip[]; shots: ProductionShot[]; references: ProductionReference[];
@@ -59,10 +59,10 @@ export function ProductionVideoEditor(p: Props) {
         {selected ? <div className="grid gap-3 text-xs">
           <p className="text-sm">{shotById.get(selected.shotId)?.description ?? "Selected clip"}</p>
           <label className="grid gap-1">Start (seconds)<input className="rounded border border-[var(--line)] bg-transparent p-2" type="number" min={0} max={3600} step={0.25} value={selected.startSeconds} onChange={e => p.onEdit(selected.id, { startSeconds: Math.max(0, Math.min(3600, Number(e.target.value) || 0)) })}/></label>
-          <label className="grid gap-1">Duration (seconds)<input className="rounded border border-[var(--line)] bg-transparent p-2" type="number" min={1} max={600} step={0.25} value={selected.durationSeconds} onChange={e => p.onEdit(selected.id, { durationSeconds: Math.max(1, Math.min(600, Number(e.target.value) || 1)) })}/></label>
+          <label className="grid gap-1">Duration (seconds)<input className="rounded border border-[var(--line)] bg-transparent p-2" type="number" min={MIN_TIMELINE_CLIP_SECONDS} max={600} step={0.25} value={selected.durationSeconds} onChange={e => p.onEdit(selected.id, { durationSeconds: Math.max(MIN_TIMELINE_CLIP_SECONDS, Math.min(600, Number(e.target.value) || MIN_TIMELINE_CLIP_SECONDS)) })}/></label>
           <label className="grid gap-1">Media<select className="rounded border border-[var(--line)] bg-[var(--night)] p-2" value={selected.referenceId ?? ""} onChange={e => p.onEdit(selected.id, { referenceId: e.target.value || null })}><option value="">Storyboard card</option>{p.references.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}</select></label>
           <div className="flex flex-wrap gap-2"><button type="button" className="button border border-[var(--line)]" onClick={() => p.onMove(selected, -1)}>Earlier</button><button type="button" className="button border border-[var(--line)]" onClick={() => p.onMove(selected, 1)}>Later</button></div>
-          <button type="button" className="button border border-[var(--line)]" disabled={p.playhead <= selected.startSeconds + 0.25 || p.playhead >= selected.startSeconds + selected.durationSeconds - 0.25} onClick={() => p.onSplit(selected, p.playhead)}><Scissors size={14}/> Split at playhead</button>
+          <button type="button" className="button border border-[var(--line)]" disabled={p.playhead < selected.startSeconds + MIN_TIMELINE_CLIP_SECONDS || p.playhead > selected.startSeconds + selected.durationSeconds - MIN_TIMELINE_CLIP_SECONDS} onClick={() => p.onSplit(selected, p.playhead)}><Scissors size={14}/> Split at playhead</button>
         </div> : <p className="text-sm text-[var(--muted)]">Select a clip in the timeline to edit its timing and source.</p>}
       </aside>
     </div>
