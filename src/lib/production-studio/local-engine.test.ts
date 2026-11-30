@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { inspectLocalCapabilities, LOCAL_GENERATION_ENABLED } from "./local-engine";
 
 describe("local engine safety", () => {
@@ -6,11 +6,18 @@ describe("local engine safety", () => {
     expect(LOCAL_GENERATION_ENABLED).toBe(false);
   });
 
-  it("returns unsupported safely in a non-browser environment", async () => {
-    // Vitest's default environment is Node; no browser globals are required.
-    const result = await inspectLocalCapabilities();
-    expect(result.status).toBe("unsupported");
-    expect(result.webgpu).toBe(false);
-    expect(result.notes).toContain("Browser environment required.");
+  it("returns unsupported safely without browser globals", async () => {
+    // Vitest runs this suite in jsdom, so remove the browser globals to exercise the server-side path.
+    vi.stubGlobal("window", undefined);
+    vi.stubGlobal("navigator", undefined);
+
+    try {
+      const result = await inspectLocalCapabilities();
+      expect(result.status).toBe("unsupported");
+      expect(result.webgpu).toBe(false);
+      expect(result.notes).toContain("Browser environment required.");
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
