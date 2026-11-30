@@ -59,6 +59,8 @@ export const DEFAULT_PROJECT_DOCUMENT: ProductionProjectDocument = {
 export const MAX_PRODUCTION_ASSET_BYTES = 50 * 1024 * 1024;
 export const MAX_PRODUCTION_SCRIPT_CHARACTERS = 100_000;
 export const MAX_PRODUCTION_SHOTS = 200;
+export const MIN_TIMELINE_CLIP_SECONDS = 0.25;
+export const MAX_TIMELINE_CLIPS = MAX_PRODUCTION_SHOTS;
 export const PRODUCTION_ASSET_MIME_TYPES = [
   "image/jpeg", "image/png", "image/webp", "image/avif", "video/mp4", "video/webm",
   "audio/mpeg", "audio/mp4", "audio/wav", "audio/ogg", "application/pdf",
@@ -108,9 +110,9 @@ export function parseProductionDocument(value: unknown): ProductionProjectDocume
   const timeline = candidate.timeline.filter((clip): clip is TimelineClip => Boolean(
     clip && typeof clip.id === "string" && typeof clip.shotId === "string" && shotIds.has(clip.shotId) &&
     Number.isFinite(clip.startSeconds) && clip.startSeconds >= 0 &&
-    Number.isFinite(clip.durationSeconds) && clip.durationSeconds >= 1 && clip.durationSeconds <= 600 &&
+    Number.isFinite(clip.durationSeconds) && clip.durationSeconds >= MIN_TIMELINE_CLIP_SECONDS && clip.durationSeconds <= 600 &&
     (clip.referenceId === null || (typeof clip.referenceId === "string" && referenceIds.has(clip.referenceId))),
-  )).slice(0, MAX_PRODUCTION_SHOTS);
+  ));
   const aspectRatio = candidate.aspectRatio === "9:16" || candidate.aspectRatio === "1:1" ? candidate.aspectRatio : "16:9";
   const frameRate = candidate.frameRate === 25 || candidate.frameRate === 30 ? candidate.frameRate : 24;
   const budgetLimitUsd = Number.isFinite(candidate.budgetLimitUsd) ? Math.max(0, Math.min(500, candidate.budgetLimitUsd!)) : 0;
@@ -207,4 +209,16 @@ export function isProductionJobTransitionAllowed(from: ProductionJobStatus, to: 
     blocked_by_budget: [],
   };
   return transitions[from].includes(to);
+}
+
+/** Preserve existing oversized timelines; prevent new splits beyond the editing limit. */
+export function splitTimelineClip(timeline: TimelineClip[], id: string, at: number, newId: string): TimelineClip[] | null {
+  const clip = timeline.find(item => item.id === id);
+  if (!clip || timeline.length >= MAX_TIMELINE_CLIPS || !Number.isFinite(at)) return null;
+  const left = at - clip.startSeconds;
+  const right = clip.durationSeconds - left;
+  if (left < MIN_TIMELINE_CLIP_SECONDS || right < MIN_TIMELINE_CLIP_SECONDS) return null;
+  return timeline.flatMap(item => item.id === id
+    ? [{ ...item, durationSeconds: left }, { ...item, id: newId, startSeconds: at, durationSeconds: right }]
+    : [item]);
 }
