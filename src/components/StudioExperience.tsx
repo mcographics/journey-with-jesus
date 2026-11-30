@@ -53,6 +53,7 @@ export function StudioExperience() {
   const [registeringPasskey, setRegisteringPasskey] = useState(false);
   const [loginMethod, setLoginMethod] = useState<LoginMethod | null>(null);
   const [section, setSection] = useState<Section>("episodes");
+  const [productionPreview, setProductionPreview] = useState(false);
   const [studioMediaKind, setStudioMediaKind] = useState<"landscape" | "portrait">("landscape");
   const [episodes, setEpisodes] = useState<StudioEpisode[]>([]);
   const [playlists, setPlaylists] = useState<PlaylistRow[]>([]);
@@ -83,6 +84,15 @@ export function StudioExperience() {
     setNoticeError(isError);
   }, []);
 
+  function closeProductionPreview() {
+    setProductionPreview(false);
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("production-preview")) {
+      url.searchParams.delete("production-preview");
+      window.history.replaceState(window.history.state, "", url.toString());
+    }
+  }
+
   function clearVideoFileSelections() {
     setFiles({ "720p": null, "1080p": null, "4K": null });
     Object.values(videoFileInputs.current).forEach((input) => { if (input) input.value = ""; });
@@ -94,6 +104,11 @@ export function StudioExperience() {
       if (callbackNotice) {
         setNotice(callbackNotice);
         setNoticeError(true);
+      }
+      // Preview is opt-in by URL and still goes through the existing admin and MFA gates.
+      if (new URL(window.location.href).searchParams.get("production-preview") === "1") {
+        setProductionPreview(true);
+        setSection("production");
       }
       setClient(createBrowserSupabaseClient());
     }, 0);
@@ -841,7 +856,7 @@ export function StudioExperience() {
           <button type="button" role="tab" aria-selected={section === "staff"} onClick={() => setSection("staff")}><Users size={16} />Staff</button>
           <button type="button" role="tab" aria-selected={section === "socials"} onClick={() => setSection("socials")}><Share2 size={16} />Social Links</button>
           <button type="button" role="tab" aria-selected={section === "gallery"} onClick={() => setSection("gallery")}><Images size={16} />Art Gallery</button>
-          <button type="button" role="tab" aria-selected={section === "production"} onClick={() => setSection("production")}><Film size={16} />Production Studio</button>
+          <button type="button" role="tab" aria-selected={section === "production"} onClick={() => { closeProductionPreview(); setSection("production"); }}><Film size={16} />Production Studio</button>
         </div>
         {loadingData && <p className="studio-loading" role="status"><LoaderCircle className="studio-spin" size={16} />Loading Studio…</p>}
 
@@ -1032,7 +1047,25 @@ export function StudioExperience() {
         {section === "staff" && <StudioStaff client={client} onNotice={reportStudioNotice} />}
         {section === "socials" && client && <StudioSocialLinks client={client} />}
         {section === "gallery" && client && <StudioArtGallery client={client} />}
-        {section === "production" && client && <StudioProduction client={client} ownerId={session?.user.id ?? null} />}
+        {section === "production" && client && (
+          productionPreview ? (
+            <>
+              <section className="studio-panel mb-4 flex flex-wrap items-center justify-between gap-3" aria-label="Production Studio development preview">
+                <div><p className="media-kicker">DEVELOPMENT PREVIEW</p><p>Work in progress. Changes to projects are real.</p></div>
+                <button type="button" className="button button-outline" onClick={closeProductionPreview}><ArrowLeft size={16} />Exit preview</button>
+              </section>
+              <StudioProduction client={client} ownerId={session?.user.id ?? null} />
+            </>
+          ) : (
+            <section className="studio-panel flex min-h-[24rem] flex-col items-center justify-center gap-5 px-6 py-16 text-center" aria-labelledby="production-coming-soon">
+              <span className="studio-mark"><Film size={28} aria-hidden="true" /></span>
+              <p className="media-kicker">PRODUCTION STUDIO</p>
+              <h2 id="production-coming-soon" className="text-3xl font-semibold sm:text-4xl">Coming Soon</h2>
+              <p className="max-w-xl text-[var(--muted)]">A dedicated creative workspace for planning, producing, and editing Kerygma Path videos is currently in development.</p>
+              <span className="studio-status">IN DEVELOPMENT</span>
+            </section>
+          )
+        )}
       </div>
     </main>
   );
