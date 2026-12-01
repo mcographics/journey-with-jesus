@@ -17,6 +17,8 @@ import {
   isProductionJobTransitionAllowed,
   MAX_PRODUCTION_SCRIPT_CHARACTERS,
   MAX_PRODUCTION_SHOTS,
+  MAX_TIMELINE_CLIPS,
+  splitTimelineClip,
   parseProductionDocument,
   PRODUCTION_ADAPTERS,
   PRODUCTION_ASSET_MIME_TYPES,
@@ -756,15 +758,15 @@ export function StudioProduction({ client, ownerId }: StudioProductionProps) {
             onEdit={editTimelineClip}
             onMove={moveClip}
             onSplit={(clip, at) => {
-              const leftDuration = at - clip.startSeconds;
-              const rightDuration = clip.durationSeconds - leftDuration;
-              if (leftDuration < 0.25 || rightDuration < 0.25) return;
-              updateDraft(current => ({
-                ...current,
-                document: { ...current.document, timeline: current.document.timeline.flatMap(item => item.id === clip.id
-                  ? [{ ...item, durationSeconds: leftDuration }, { ...item, id: createId(), startSeconds: at, durationSeconds: rightDuration }]
-                  : [item]) },
-              }));
+              const current = draftRef.current;
+              if (!current) return;
+              if (current.document.timeline.length >= MAX_TIMELINE_CLIPS) {
+                setNotice(`Cannot split: the timeline has reached its ${MAX_TIMELINE_CLIPS}-clip editing limit. Existing clips are preserved.`);
+                return;
+              }
+              const timeline = splitTimelineClip(current.document.timeline, clip.id, at, createId());
+              if (!timeline) return;
+              updateDraft(value => ({ ...value, document: { ...value.document, timeline } }));
             }}
             onRequestTimeline={() => void createTimelineJob()}
             canRequestTimeline={!busy && busyJobId === null && approvedShotCount > 0}

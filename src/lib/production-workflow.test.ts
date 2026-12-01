@@ -7,6 +7,9 @@ import {
   getProductionAdapter,
   isProductionJobTransitionAllowed,
   parseProductionDocument,
+  splitTimelineClip,
+  MAX_TIMELINE_CLIPS,
+  DEFAULT_PROJECT_DOCUMENT,
   PRODUCTION_ADAPTERS,
   runProductionAdapter,
   validateProductionAsset,
@@ -81,5 +84,25 @@ describe("production workflow safeguards", () => {
     });
     expect(parsed.shots).toHaveLength(1);
     expect(parsed.timeline).toEqual([]);
+  });
+});
+
+describe("timeline persistence regression", () => {
+  const shot = { id: "one", description: "Scene", seconds: 5, approved: true, referenceId: null };
+  const clip = { id: "clip-one", shotId: "one", startSeconds: 0, durationSeconds: 5, referenceId: null };
+  it("preserves quarter-second split clips after a JSON round trip", () => {
+    const timeline = splitTimelineClip([clip], clip.id, 0.25, "right");
+    expect(timeline).toHaveLength(2);
+    expect(timeline?.[0].durationSeconds).toBe(0.25);
+    expect(parseProductionDocument(JSON.parse(JSON.stringify({ ...DEFAULT_PROJECT_DOCUMENT, shots: [shot], timeline }))).timeline).toEqual(timeline);
+    expect(splitTimelineClip([clip], clip.id, 0.125, "right")).toBeNull();
+  });
+  it("blocks overflow while preserving previously saved oversized timelines", () => {
+    const timeline = Array.from({ length: MAX_TIMELINE_CLIPS }, (_, i) => ({ ...clip, id: String(i), startSeconds: i * 5 }));
+    const below = timeline.slice(0, -1);
+    expect(splitTimelineClip(below, "0", 0.5, "right")).toHaveLength(MAX_TIMELINE_CLIPS);
+    expect(splitTimelineClip(timeline, "0", 0.5, "right")).toBeNull();
+    const oversized = [...timeline, { ...clip, id: "legacy", startSeconds: 1000 }];
+    expect(parseProductionDocument({ ...DEFAULT_PROJECT_DOCUMENT, shots: [shot], timeline: oversized }).timeline).toEqual(oversized);
   });
 });
