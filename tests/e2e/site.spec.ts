@@ -597,7 +597,7 @@ test("all five policy pages use flat theme-specific text colors", async ({ page 
   }
 });
 
-test("Meet the Team credits the founder and editor/webmaster accurately", async ({ page }) => {
+test("Meet the Team credits the founder and digital platform lead accurately", async ({ page }) => {
   await page.goto("/team/");
   const teamCards = page.locator(".team-card");
   await expect(teamCards).toHaveCount(2);
@@ -614,7 +614,7 @@ test("Meet the Team credits the founder and editor/webmaster accurately", async 
   await editorCard.locator("summary").focus();
   await page.keyboard.press("Enter");
   await expect(editorCard.getByRole("heading", { name: "Kenneth Salmon" })).toBeVisible();
-  await expect(editorCard.locator(".team-role")).toHaveText("Editor / Webmaster");
+  await expect(editorCard.locator(".team-role")).toHaveText("Editor & Digital Platform Lead");
 });
 
 test("landing gateway shows shared controls while keeping the footer hidden until entering", async ({ page }) => {
