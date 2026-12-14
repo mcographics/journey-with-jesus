@@ -26,37 +26,33 @@ test("Contact form stays inside a narrow mobile viewport", async ({ page }) => {
   expect(pageWidth).toBeLessThanOrEqual(390);
 });
 
-test("Contact fields remain clickable and editable even if the message service is down", async ({ page }) => {
-  await page.route("**/functions/v1/contact-inquiry", (route) => {
-    if (route.request().method() === "GET") {
-      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ready: false }) });
-    }
-    return route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "service_unavailable" }) });
-  });
+test("Contact form sends the visitor address and consent to the configured relay", async ({ page }) => {
+  const endpoint = "https://formsubmit.co/test-contact-form-fixture";
+  await page.route(endpoint, (route) => route.fulfill({
+    status: 200,
+    contentType: "text/html",
+    body: "<h1>Test relay accepted the message</h1>",
+  }));
 
   await page.goto("/contact/");
-  const name = page.getByRole("textbox", { name: "Your name" });
-  const email = page.getByRole("textbox", { name: "Email address" });
-  const subject = page.getByRole("textbox", { name: "Subject" });
-  const message = page.getByRole("textbox", { name: "Your message" });
+  await page.getByRole("textbox", { name: "Your name" }).fill("Contact visitor");
+  await page.getByRole("textbox", { name: "Email address" }).fill("visitor@example.com");
+  await page.getByRole("textbox", { name: "Subject" }).fill("Question about the studio");
+  await page.getByRole("textbox", { name: "Your message" }).fill("This is a synthetic test message.");
   const consent = page.getByRole("checkbox");
-  const send = page.getByRole("button", { name: "Send message" });
-
-  for (const field of [name, email, subject, message]) {
-    await expect(field).toBeEnabled();
-    await field.click();
-  }
-  await name.fill("Contact visitor");
-  await email.fill("visitor@example.com");
-  await subject.fill("Question about the studio");
-  await message.fill("This is a test message, which should remain editable.");
-  await expect(consent).toBeEnabled();
+  await expect(consent).toHaveJSProperty("required", true);
   await consent.check();
-  await expect(send).toBeEnabled();
-  await send.click();
 
-  await expect(page.locator(".contact-feedback[role='alert']")).toContainText(/not sent|could not be sent/i);
-  await expect(name).toHaveValue("Contact visitor");
-  await expect(message).toHaveValue("This is a test message, which should remain editable.");
-  await expect(consent).toBeChecked();
+  const [request] = await Promise.all([
+    page.waitForRequest((req) => req.url() === endpoint && req.method() === "POST"),
+    page.getByRole("button", { name: "Send message" }).click(),
+  ]);
+  const payload = new URLSearchParams(request.postData() ?? "");
+  expect(payload.get("email")).toBe("visitor@example.com");
+  expect(payload.get("subject")).toBe("Question about the studio");
+  expect(payload.get("message")).toBe("This is a synthetic test message.");
+  expect(payload.get("consent")).toBe("yes");
+  expect(payload.get("_honey")).toBe("");
+  expect(payload.has("_captcha")).toBe(false);
+  await expect(page.getByRole("heading", { name: "Test relay accepted the message" })).toBeVisible();
 });
