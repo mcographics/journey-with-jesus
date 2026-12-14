@@ -13,7 +13,7 @@ export const legalPolicies = [
       },
       {
         "heading": "Technical information",
-        "body": "Comment and contact submission services use technical request information to prevent abuse, including one-way fingerprints of requesting network addresses for rate limiting. The contact service does not store the original network address or message body in its rate-limit table. Hosting and service providers may also process ordinary server logs."
+        "body": "The community comment service uses technical request information to prevent abuse, including one-way fingerprints of requesting network addresses for rate limiting. Contact-form providers may process technical request information to filter spam. Hosting and service providers may also process ordinary server logs."
       },
       {
         "heading": "How information is used",
@@ -21,7 +21,7 @@ export const legalPolicies = [
       },
       {
         "heading": "Service providers",
-        "body": "Supabase supports the website database, comment service, and contact form request processing. When contact email delivery is configured, Resend processes submitted names, email addresses, subject lines, and messages to deliver inquiries to the studio inbox; Google/Gmail then processes messages received there. GitHub Pages and related hosting or delivery services may process technical information needed to deliver the site. Embedded media, if present, may be governed by their providers' policies."
+        "body": "Supabase supports the website database and comment service. FormSubmit processes contact inquiries and forwards them to the studio’s Gmail inbox when contact email is enabled; Google/Gmail processes messages received there. GitHub Pages and related hosting or delivery services may process technical information needed to deliver the site. Embedded media, if present, may be governed by their providers' policies."
       },
       {
         "heading": "Newsletter",
@@ -29,7 +29,7 @@ export const legalPolicies = [
       },
       {
         "heading": "Contact inquiries",
-        "body": "If you use the Contact Us form, your name, email address, subject and message are submitted to our Supabase-hosted contact function and, when enabled, delivered by Resend to the studio's Gmail inbox. Your email address is used to reply to your inquiry. We do not publish contact submissions or add you to a newsletter simply for contacting us. The form uses an anti-spam field and a one-way network fingerprint for submission limits; messages are not stored in the website database. Email records may be retained in the recipient's inbox and by delivery providers in accordance with their practices. The form is unavailable unless its delivery service is configured."
+        "body": "If you use the Contact Us form, your name, email address, subject and message are sent to FormSubmit for forwarding to the studio’s Gmail inbox. A spam-prevention challenge may appear when you submit. Your email address is used to reply to your inquiry; we do not publish your submission or add you to a newsletter. Messages are not stored in the website database. FormSubmit states that it retains submissions for 30 days; copies delivered to the studio inbox may be retained separately. The form cannot send until its delivery service is configured."
       },
       {
         "heading": "Lawful bases for processing",
@@ -41,7 +41,7 @@ export const legalPolicies = [
       },
       {
         "heading": "International processing",
-        "body": "Hosting, newsletter, database and embedded-content providers may process information outside your country, including outside the EEA or UK. The applicable safeguards and locations depend on each provider's configuration and contracts; these arrangements are being reviewed and should not be assumed to have been verified."
+        "body": "Hosting, newsletter, database, contact-form and embedded-content providers may process information outside your country, including outside the EEA or UK. The applicable safeguards and locations depend on each provider's configuration and contracts; these arrangements are being reviewed and should not be assumed to have been verified."
       },
       {
         "heading": "Privacy preferences and external content",
@@ -53,7 +53,7 @@ export const legalPolicies = [
       },
       {
         "heading": "Retention and requests",
-        "body": "Comment records may remain in the moderation system after being hidden or rejected. Contact inquiries may remain in the studio email inbox and service-provider logs until deleted under applicable practices. Specific retention periods have not yet been established. Use the Contact Us link in the footer to request review, correction, or deletion of information where applicable."
+        "body": "Comment records may remain in the moderation system after being hidden or rejected. Copies of contact inquiries may remain in the studio inbox until deleted under the studio’s retention practices. No fixed studio-inbox retention period has been established. Use the Contact Us link in the footer to request review, correction, or deletion of information where applicable."
       },
       {
         "heading": "Your choices",
