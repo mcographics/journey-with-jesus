@@ -142,7 +142,7 @@ test("public destinations are available in the desktop menu, with working story 
   await expect(page.locator("video")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Kerygma Path home" })).toBeVisible();
   const footerNavigation = page.getByRole("navigation", { name: "Footer navigation" });
-  await expect(footerNavigation.getByRole("link", { name: "Kerygma Path" })).toBeVisible();
+  await expect(footerNavigation.getByRole("link", { name: "Kerygma Path", exact: true })).toBeVisible();
   await expect(footerNavigation.getByRole("link", { name: "Media" })).toBeVisible();
 });
 
@@ -568,7 +568,7 @@ test("all five policy pages use flat theme-specific text colors", async ({ page 
 
     await expect(title).toBeVisible();
     await expect(sectionTitle).toBeVisible();
-    await expect(updatedDate).toHaveText(`Last updated: ${slug === "cookies" ? "November 13, 2026" : "November 15, 2026"}`);
+    await expect(updatedDate).toHaveText(`Last updated: ${slug === "cookies" ? "November 13, 2026" : slug === "community-guidelines" ? "November 15, 2026" : "December 20, 2026"}`);
     for (const heading of [title, sectionTitle]) {
       await expect(heading).toHaveCSS("color", "rgb(255, 255, 255)");
       await expect(heading).toHaveCSS("-webkit-text-fill-color", "rgb(255, 255, 255)");
