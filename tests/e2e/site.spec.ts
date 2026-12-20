@@ -614,7 +614,7 @@ test("Meet the Team credits the founder and digital platform lead accurately", a
   await editorCard.locator("summary").focus();
   await page.keyboard.press("Enter");
   await expect(editorCard.getByRole("heading", { name: "Kenneth Salmon" })).toBeVisible();
-  await expect(editorCard.locator(".team-role")).toHaveText("Website Development & Editing");
+  await expect(editorCard.locator(".team-role")).toHaveText("Editor & Digital Platform Lead");
 });
 
 test("landing gateway shows shared controls while keeping the footer hidden until entering", async ({ page }) => {
