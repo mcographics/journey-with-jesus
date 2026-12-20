@@ -70,7 +70,7 @@ test("royal gradients appear on pages and controls, never over the original phot
     }
   }
 
-  await page.goto("/company/");
+  await page.goto("/home/");
   await expect(page.locator(".kerygma-company-hero")).toHaveCSS("background-image", "none");
   await page.goto("/media/");
   const mediaBackground = await page.locator(".media-page").evaluate((node) => getComputedStyle(node).backgroundImage);
@@ -102,7 +102,7 @@ test("dark theme shades artwork neutrally without a blue cast", async ({ page })
   await page.addInitScript(() => {
     window.localStorage.setItem("journey-with-jesus-theme-mode", "dark");
   });
-  await page.goto("/company/");
+  await page.goto("/home/");
   await expect(page.locator(".kerygma-company-hero-shade"))
     .toHaveCSS("background-color", "rgba(0, 0, 0, 0.2)");
 });
@@ -128,7 +128,7 @@ test("dark mode uses real gold CTAs with dark readable labels", async ({ page })
   await expect(enter).toHaveCSS("color", "rgb(9, 27, 48)");
   await expect(enter).toHaveCSS("border-top-color", "rgba(255, 240, 187, 0.94)");
 
-  await page.goto("/company/");
+  await page.goto("/home/");
   const studioAction = page.locator(".kerygma-button-gold").first();
   await expect(studioAction).toHaveCSS("color", "rgb(9, 27, 48)");
   expect(await studioAction.evaluate((node) => getComputedStyle(node).backgroundImage))
@@ -148,7 +148,7 @@ test("dark mode uses a clean gradient with no media photograph", async ({ page }
   expect(image).not.toContain("media-page-background.webp");
   await expect(media).toHaveCSS("background-blend-mode", /^normal(?:,\s*normal)*$/);
   await expect(page.locator(".media-stage")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  await page.goto("/company/");
+  await page.goto("/home/");
   await expect(page.locator(".kerygma-company-hero-shade"))
     .toHaveCSS("background-color", "rgba(0, 0, 0, 0.2)");
 });
@@ -260,7 +260,7 @@ test("mobile language control stays light in light mode and retains dark crystal
   await page.addInitScript(() => {
     localStorage.setItem("journey-with-jesus-theme-mode", "light");
   });
-  await page.goto("/company/");
+  await page.goto("/home/");
   const toggle = page.locator(".site-language-toggle");
   await expect(toggle).toHaveCSS("color", "rgb(22, 52, 81)");
   await expect(toggle).toHaveCSS("min-height", "44px");
@@ -288,7 +288,7 @@ for (const { screen, viewport } of [
 ]) {
   test(`site language dropdown uses compact width and name-to-code spacing on ${screen}`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto("/company/");
+    await page.goto("/home/");
     if (screen === "desktop") {
       await expect(page.locator(".desktop-utility-drawer")).toHaveAttribute("data-ready", "true");
       await page.mouse.move(viewport.width - 3, 35);
