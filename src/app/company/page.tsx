@@ -43,7 +43,7 @@ export default function CompanyPage() {
           <p className="kerygma-company-supporting">
             Eric pursues this as a creative hobby, using AI-assisted tools to explore biblical storytelling. Our hope is that these stories encourage people to turn to Scripture and know Jesus Christ.
           </p>
-          <div className="kerygma-hero-actions">
+                    <div className="kerygma-hero-actions">
             <Link className="kerygma-button kerygma-button-gold" href="/projects/journey-with-jesus/">
               <span>Explore Our Project</span><ArrowRight aria-hidden="true" size={18} />
             </Link>
@@ -51,10 +51,6 @@ export default function CompanyPage() {
               <span>Support the Project</span>
             </a>
             <a className="kerygma-text-link" href="#our-approach">How we create</a>
-          </div>
-                    <a className="kerygma-button kerygma-button-outline" href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">
-              <span>Support the Project</span>
-            </a>
           </div>
         <p className="kerygma-hero-caption">Scripture · Story · AI-assisted animation</p>
       </section>
