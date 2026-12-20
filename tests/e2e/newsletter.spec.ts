@@ -7,7 +7,7 @@ test("newsletter waits after entry, dismisses, and remains reopenable after refr
   const reopen = page.getByRole("button", { name: "Sign up for updates" });
   await page.clock.pauseAt(new Date(Date.now() + 1000));
   await page.getByRole("link", { name: "Enter Site" }).click();
-  await expect(page).toHaveURL(/\/company\/$/);
+  await expect(page).toHaveURL(/\/home\/$/);
   await expect(dialog).toHaveCount(0);
   await expect(reopen).toBeVisible();
   await page.clock.runFor(9999);
