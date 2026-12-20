@@ -44,7 +44,7 @@ export function SiteFooter() {
           <div className="footer-links-row">
             <Link href="/">Kerygma Path</Link>
             <span aria-hidden="true">✦</span>
-            <Link href="/company/">About Kerygma Path</Link>
+            <Link href="/home/">About Kerygma Path</Link>
             <span aria-hidden="true">✦</span>
             <Link href="/projects/journey-with-jesus/">Journey with Jesus</Link>
             <span aria-hidden="true">✦</span>
