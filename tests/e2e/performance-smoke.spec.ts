@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("page-to-page navigation keeps working from the public footer", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Enter Site" }).click();
-  await expect(page).toHaveURL(/\/company\/$/);
+  await expect(page).toHaveURL(/\/home\/$/);
   await expect(page.locator("main#main-content")).toBeVisible();
 
   for (const href of [
