@@ -141,7 +141,7 @@ export default function BlogPage() {
         <div className="blog-next-note">
           <p className="blog-post-kicker">More updates are on the way</p>
           <p>Check back for occasional project updates and community news.</p>
-          <Link className="blog-studio-link" href="/company/">
+          <Link className="blog-studio-link" href="/home/">
             <span>About the project</span><ArrowRight aria-hidden="true" size={17} />
           </Link>
         </div>
