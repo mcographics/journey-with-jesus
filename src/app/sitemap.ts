@@ -10,7 +10,7 @@ const publicPaths = [
   "/blog/",
   "/contact/",
   "/characters/",
-  "/company/",
+  "/home/",
   "/media/",
   "/projects/journey-with-jesus/",
   "/projects/journey-with-jesus/art-gallery/",
