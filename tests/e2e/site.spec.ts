@@ -9,7 +9,7 @@ async function revealDesktopControls(page: Page) {
 }
 
 test("desktop glass drawer auto-reveals and retracts with an accessible lip", async ({ page }) => {
-  await page.goto("/company/");
+  await page.goto("/home/");
   const drawer = page.locator(".desktop-utility-drawer");
   const handle = drawer.locator(".desktop-utility-handle");
   await expect(handle).toBeVisible();
@@ -28,7 +28,7 @@ test("desktop glass drawer auto-reveals and retracts with an accessible lip", as
 });
 
 test("desktop utility bar is a compact horizontal row with downward menus", async ({ page }) => {
-  await page.goto("/company/");
+  await page.goto("/home/");
   await revealDesktopControls(page);
   const bar = page.locator(".desktop-utility-content");
   const barBox = await bar.boundingBox();
@@ -151,7 +151,7 @@ test.describe("mobile header controls and translations", () => {
 
 
   test("floating menu fades at rest, returns while scrolling and opens leftward", async ({ page }) => {
-    await page.goto("/company/");
+    await page.goto("/home/");
     const floating = page.locator(".mobile-navigation");
     const toggle = floating.locator(".mobile-menu-toggle");
     await expect(floating).toHaveCSS("position", "fixed");
@@ -209,12 +209,12 @@ test.describe("mobile header controls and translations", () => {
   });
 
   test("the selected language is applied across all public and policy routes", async ({ page }) => {
-    await page.goto("/company/");
+    await page.goto("/home/");
     await page.locator(".site-language-toggle").click();
     await page.getByRole("option", { name: "Français [FR]" }).click();
 
     const routes = [
-      "/", "/company/", "/blog/", "/word/", "/projects/journey-with-jesus/",
+      "/", "/home/", "/blog/", "/word/", "/projects/journey-with-jesus/",
       "/media/", "/characters/", "/team/", "/store/", "/studio/",
       "/policies/privacy/", "/policies/terms/", "/policies/community-guidelines/",
       "/policies/cookies/", "/policies/copyright/",
@@ -239,7 +239,7 @@ test.describe("mobile header controls and translations", () => {
   });
 
   test("header actions stay aligned, and the Bible interface translates without changing Scripture", async ({ page }) => {
-    await page.goto("/company/");
+    await page.goto("/home/");
     const selectors = [
       page.locator(".site-language-toggle"),
       page.locator(".accessibility-settings-trigger"),
@@ -346,7 +346,7 @@ test("desktop media page fits the player and playlist without overflow", async (
 
 test("accessibility preferences persist across routes and light brightness stays scoped to light mode", async ({ page }) => {
   await page.addInitScript(() => window.localStorage.setItem("journey-with-jesus-theme-mode", "light"));
-  await page.goto("/company/");
+  await page.goto("/home/");
   await revealDesktopControls(page);
   const accessibilityButton = page.getByRole("button", { name: "Accessibility settings" });
   await expect(accessibilityButton).toBeVisible();
@@ -463,7 +463,7 @@ test("cross-origin WebVTT captions load with anonymous CORS on the native video 
 });
 
 test("accessibility settings are available on every interior site route", async ({ page }) => {
-  for (const route of ["/company/", "/projects/journey-with-jesus/", "/media/", "/characters/", "/team/", "/store/", "/studio/", "/policies/privacy/"]) {
+  for (const route of ["/home/", "/projects/journey-with-jesus/", "/media/", "/characters/", "/team/", "/store/", "/studio/", "/policies/privacy/"]) {
     await page.goto(route);
     await revealDesktopControls(page);
     await expect(page.getByRole("button", { name: "Accessibility settings" })).toBeVisible();
@@ -674,7 +674,7 @@ test("mobile landing gateway keeps preferences and reveals navigation only after
 
 test("studio dark mode uses radiant gold details, dark readable actions and white main copy", async ({ page }) => {
   await page.addInitScript(() => window.localStorage.setItem("journey-with-jesus-theme-mode", "dark"));
-  await page.goto("/company/");
+  await page.goto("/home/");
   const copy = page.locator(".kerygma-company").locator("h1, h2, h3, p, em, a, .kerygma-principle-number, .kerygma-button span");
   expect(await copy.count()).toBeGreaterThan(20);
   for (const element of await copy.all()) {
