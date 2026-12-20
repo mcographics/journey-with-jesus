@@ -114,7 +114,7 @@ export default function StorePage() {
         </section>
 
         <nav aria-label="Explore Kerygma Path" className="store-explore-links">
-          <Link href="/company/">
+          <Link href="/home/">
             <span>About the project</span>
             <ArrowRight aria-hidden="true" size={16} />
           </Link>
