@@ -47,9 +47,6 @@ export default function CompanyPage() {
             <Link className="kerygma-button kerygma-button-gold" href="/projects/journey-with-jesus/">
               <span>Explore Our Project</span><ArrowRight aria-hidden="true" size={18} />
             </Link>
-            <a className="kerygma-button kerygma-button-outline" href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">
-              <span>Support the Project</span>
-            </a>
             <a className="kerygma-text-link" href="#our-approach">How we create</a>
           </div>
           <p className="kerygma-hero-caption">Scripture · Story · AI-assisted animation</p>
@@ -70,13 +67,7 @@ export default function CompanyPage() {
             <p>
               We believe modern creative tools—including AI—can open new ways to bring biblical stories to the screen. The tools serve the storytelling; the Gospel remains at the center.
             </p>
-                      <a className="kerygma-button kerygma-button-outline" href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">
-              <span>Support the Project</span>
-            </a>
           </div>
-                    <a className="kerygma-button kerygma-button-outline" href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">
-              <span>Support the Project</span>
-            </a>
           </div>
       </section>
 
@@ -85,9 +76,6 @@ export default function CompanyPage() {
           <div className="kerygma-section-heading kerygma-section-heading-centered">
             <p className="kerygma-eyebrow"><span /> Our creative process</p>
             <h2 id="approach-title">From Scripture to <em>screen.</em></h2>
-                      <a className="kerygma-button kerygma-button-outline" href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">
-              <span>Support the Project</span>
-            </a>
           </div>
           <div className="kerygma-principles-grid">
             <article className="kerygma-principle-card">
@@ -108,13 +96,7 @@ export default function CompanyPage() {
               <h3>AI-assisted animation</h3>
               <p>AI and digital tools help bring each visual direction to the screen.</p>
             </article>
-                      <a className="kerygma-button kerygma-button-outline" href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">
-              <span>Support the Project</span>
-            </a>
           </div>
-                    <a className="kerygma-button kerygma-button-outline" href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">
-              <span>Support the Project</span>
-            </a>
           </div>
       </section>
 
@@ -130,9 +112,6 @@ export default function CompanyPage() {
               <span>Discover the Project</span><ArrowRight aria-hidden="true" size={18} />
             </Link>
             <Link className="kerygma-project-secondary" href="/media/">Visit the media page</Link>
-                      <a className="kerygma-button kerygma-button-outline" href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">
-              <span>Support the Project</span>
-            </a>
           </div>
           <div className="kerygma-project-art">
             <ResponsivePicture
@@ -149,13 +128,7 @@ export default function CompanyPage() {
               }))}
             />
             <span aria-hidden="true" className="kerygma-project-art-frame" />
-                      <a className="kerygma-button kerygma-button-outline" href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">
-              <span>Support the Project</span>
-            </a>
           </div>
-                    <a className="kerygma-button kerygma-button-outline" href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">
-              <span>Support the Project</span>
-            </a>
           </div>
       </section>
 
@@ -164,16 +137,10 @@ export default function CompanyPage() {
           <div>
             <p className="kerygma-eyebrow"><span /> The people behind the work</p>
             <h2 id="team-title">A shared love for Christ. <em>A message worth sharing.</em></h2>
-                      <a className="kerygma-button kerygma-button-outline" href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">
-              <span>Support the Project</span>
-            </a>
           </div>
           <Link className="kerygma-button kerygma-button-gold" href="/team/">
             <span>Meet the Team</span><ArrowRight aria-hidden="true" size={18} />
           </Link>
-                    <a className="kerygma-button kerygma-button-outline" href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">
-              <span>Support the Project</span>
-            </a>
           </div>
       </section>
     </main>
