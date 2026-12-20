@@ -37,7 +37,7 @@ test("newsletter waits after entry, dismisses, and remains reopenable after refr
 
 test("direct interior visitors are not prompted but can open signup from the footer", async ({ page }) => {
   await page.clock.install();
-  await page.goto("/company/");
+  await page.goto("/home/");
   await page.clock.fastForward(15000);
   await expect(page.getByRole("dialog", { name: "Kerygma Path updates" })).toHaveCount(0);
   const signup = page.getByRole("button", { name: "Sign up for updates" });
@@ -48,7 +48,7 @@ test("direct interior visitors are not prompted but can open signup from the foo
 
 test("footer stays centered and newsletter/privacy dialogs stay in the viewport on desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/company/");
+  await page.goto("/home/");
   const footer = page.locator("#site-footer");
   const layout = await footer.locator(".footer-inner").boundingBox();
   expect(layout).not.toBeNull();
@@ -145,7 +145,7 @@ test("footer stays centered and newsletter/privacy dialogs stay in the viewport 
 
 test("desktop footer tagline stays on one line at a narrower desktop width", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 768 });
-  await page.goto("/company/");
+  await page.goto("/home/");
   const footer = page.locator("#site-footer");
   const tagline = footer.locator(".footer-brand-tagline");
   const taglineBox = await tagline.boundingBox();
@@ -177,7 +177,7 @@ test("desktop footer tagline stays on one line at a narrower desktop width", asy
 
 
 test("Aikido footer attribution is navy in light mode and unchanged in dark mode", async ({ page }) => {
-  await page.goto("/company/");
+  await page.goto("/home/");
   const label = page.locator("#site-footer .footer-protection-aikido > span");
   const logo = page.locator("#site-footer .footer-protection-aikido img");
 
@@ -197,7 +197,7 @@ test("Aikido footer attribution is navy in light mode and unchanged in dark mode
 
 test("footer navigation stays centered and compact on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  await page.goto("/company/");
+  await page.goto("/home/");
   const footer = page.locator("#site-footer");
   const layout = await footer.locator(".footer-inner").boundingBox();
   expect(layout).not.toBeNull();
@@ -273,7 +273,7 @@ test("footer navigation stays centered and compact on a phone", async ({ page })
 
 test("privacy dialog wraps content and scrolls vertically without sideways overflow", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 380 });
-  await page.goto("/company/");
+  await page.goto("/home/");
   await page.locator("#site-footer .privacy-preferences-trigger").click();
 
   const dialog = page.getByRole("dialog", { name: "Privacy preferences" });
