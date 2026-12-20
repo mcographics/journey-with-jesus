@@ -10,7 +10,7 @@ test("Contact Us is linked only in the shared footer and opens the contact form"
   await expect(page).toHaveURL(/\/contact\/$/);
   await expect(page.getByRole("heading", { name: "Contact Us", level: 1 })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Send a message" })).toBeVisible();
-  await expect(page.getByRole("textbox", { name: "Your name" })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Name" })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Email address" })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Subject" })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Your message" })).toBeVisible();
