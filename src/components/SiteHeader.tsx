@@ -9,7 +9,7 @@ import { SiteLanguageSwitcher } from "@/components/SiteLanguageSwitcher";
 import { SiteShareButton } from "@/components/SiteShareButton";
 
 const navigation = [
-  { href: "/company/", label: "About" },
+  { href: "/home/", label: "About" },
   { href: "/blog/", label: "Blog" },
   { href: "/word/", label: "The Word" },
   { href: "/projects/journey-with-jesus/", label: "Journey with Jesus" },
@@ -59,7 +59,7 @@ export function SiteHeader() {
     || normalizedPath.startsWith("/media/") || normalizedPath.startsWith("/characters/");
   const visibleNavigation = navigation.filter(({ href }) => {
     if (href === "/blog/" || href === "/word/") return true;
-    if (href === "/company/") return normalizedPath !== "/company/";
+    if (href === "/home/") return normalizedPath !== "/home/";
     if (isJourneySection) return href === "/media/" || href === "/characters/" || href === "/projects/journey-with-jesus/art-gallery/";
     return href === "/projects/journey-with-jesus/" || href === "/team/" || href === "/store/";
   });
@@ -388,7 +388,7 @@ export function SiteHeader() {
                     ? <BookOpen aria-hidden="true" size={15} strokeWidth={1.7} />
                     : href === "/blog/"
                       ? <Newspaper aria-hidden="true" size={15} strokeWidth={1.7} />
-                      : href === "/company/"
+                      : href === "/home/"
                         ? <Building2 aria-hidden="true" size={15} strokeWidth={1.7} />
                         : href === "/projects/journey-with-jesus/"
                           ? <Cross aria-hidden="true" size={15} strokeWidth={1.7} />
@@ -482,7 +482,7 @@ export function SiteHeader() {
                     ? <BookOpen aria-hidden="true" size={15} strokeWidth={1.7} />
                     : href === "/blog/"
                       ? <Newspaper aria-hidden="true" size={15} strokeWidth={1.7} />
-                      : href === "/company/"
+                      : href === "/home/"
                         ? <Building2 aria-hidden="true" size={15} strokeWidth={1.7} />
                         : href === "/projects/journey-with-jesus/"
                           ? <Cross aria-hidden="true" size={15} strokeWidth={1.7} />
