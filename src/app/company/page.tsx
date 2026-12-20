@@ -47,10 +47,10 @@ export default function CompanyPage() {
             <Link className="kerygma-button kerygma-button-gold" href="/projects/journey-with-jesus/">
               <span>Explore Our Project</span><ArrowRight aria-hidden="true" size={18} />
             </Link>
-            <a className="kerygma-text-link" href="#our-approach">How we create</a>
-                      <a className="kerygma-button kerygma-button-outline" href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">
+            <a className="kerygma-button kerygma-button-outline" href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">
               <span>Support the Project</span>
             </a>
+            <a className="kerygma-text-link" href="#our-approach">How we create</a>
           </div>
                     <a className="kerygma-button kerygma-button-outline" href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">
               <span>Support the Project</span>
