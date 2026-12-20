@@ -21,7 +21,7 @@ for (const width of [390, 1280]) {
     await expect(dialog.getByRole("link", { name: "Download image" })).toHaveAttribute("download", "Kerygma-Path.jpg");
     await dialog.getByText("Share a link instead", { exact: true }).click();
     await expect(dialog.getByRole("link")).toHaveCount(12);
-    await expect(dialog.getByRole("link", { name: "Facebook", exact: true })).toHaveAttribute("href", /u=https%3A%2F%2Fkerygmapath.com%2Fcompany%2F/);
+    await expect(dialog.getByRole("link", { name: "Facebook", exact: true })).toHaveAttribute("href", /u=https%3A%2F%2Fkerygmapath.com%2Fhome%2F/);
     await dialog.getByRole("button", { name: "Copy link" }).click();
     await expect(dialog.getByRole("status")).toHaveText("Link copied!");
     await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe("https://kerygmapath.com/home/");
