@@ -16,7 +16,7 @@ const shopSpaces = [
   {
     number: "01",
     title: "Kerygma Path",
-    description: "A home for creative releases from the studio.",
+    description: "A home for creative releases from the journey.",
     icon: Sparkles,
   },
   {
@@ -48,8 +48,7 @@ export default function StorePage() {
               Stories of faith, <em>beyond the screen.</em>
             </h1>
             <p className="store-lead">
-              A future home for releases from Kerygma Path and the stories we bring to life.
-              We&apos;re preparing the shop before the first collection arrives.
+              No shop or products are available. Our focus is sharing the Gospel through Journey with Jesus.
             </p>
             <p aria-live="polite" className="store-status" role="status">
               <span aria-hidden="true" className="store-status-dot" />
@@ -80,24 +79,22 @@ export default function StorePage() {
           </div>
           <div className="store-preparing-copy">
             <p className="store-section-eyebrow">Store preview</p>
-            <h2 id="store-preparing-title">We&apos;re getting everything ready.</h2>
+            <h2 id="store-preparing-title">No store is available.</h2>
             <p>
-              The shop isn&apos;t open yet, and no products or checkout are available. This page
-              will be updated when the first collection is ready to share.
+              The shop is not open, and no launch date has been announced.
             </p>
           </div>
-          <span className="store-preparing-label">Collection in preparation</span>
+          <span className="store-preparing-label">Not available</span>
         </section>
 
         <section aria-labelledby="store-spaces-title" className="store-spaces">
           <div className="store-spaces-heading">
             <div>
-              <p className="store-section-eyebrow">One studio · many stories</p>
+              <p className="store-section-eyebrow">Faith · creativity · storytelling</p>
               <h2 id="store-spaces-title">A place for what comes next.</h2>
             </div>
             <p>
-              The store is being shaped around Kerygma Path and its projects. These collection
-              spaces are a preview of how the shop can grow over time.
+              The ideas below are only possibilities, not commitments or products for sale.
             </p>
           </div>
 
@@ -110,7 +107,7 @@ export default function StorePage() {
                 </div>
                 <h3>{title}</h3>
                 <p>{description}</p>
-                <span className="store-space-state">In preparation</span>
+                <span className="store-space-state">Not available</span>
               </article>
             ))}
           </div>
@@ -118,7 +115,7 @@ export default function StorePage() {
 
         <nav aria-label="Explore Kerygma Path" className="store-explore-links">
           <Link href="/company/">
-            <span>Meet the studio</span>
+            <span>About the project</span>
             <ArrowRight aria-hidden="true" size={16} />
           </Link>
           <Link href="/projects/journey-with-jesus/">

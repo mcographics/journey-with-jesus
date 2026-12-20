@@ -9,7 +9,7 @@ import { SiteLanguageSwitcher } from "@/components/SiteLanguageSwitcher";
 import { SiteShareButton } from "@/components/SiteShareButton";
 
 const navigation = [
-  { href: "/company/", label: "Studio" },
+  { href: "/company/", label: "About" },
   { href: "/blog/", label: "Blog" },
   { href: "/word/", label: "The Word" },
   { href: "/projects/journey-with-jesus/", label: "Journey with Jesus" },

@@ -7,7 +7,7 @@ import { LanguageAwareLogo } from "@/components/LanguageAwareLogo";
 export const metadata: Metadata = {
   title: { absolute: "Kerygma Path | Christian Animation & Gospel Stories" },
   description:
-    "Kerygma Path is a Christian animation studio creating Scripture-rooted Gospel stories through animation and AI-assisted creative tools. Discover Journey with Jesus.",
+    "Kerygma Path is a personal Christian creative hobby devoted to glorifying Jesus Christ and sharing the Gospel through Scripture-inspired animation. Discover Journey with Jesus.",
   alternates: { canonical: "/" },
   openGraph: {
     images: [socialPreview],
@@ -28,7 +28,7 @@ export default function HomePage() {
         <cite className="kerygma-gateway-reference">John 1:1</cite>
       </div>
       <div className="kerygma-gateway-content">
-        <p className="kerygma-gateway-kicker">A Christian Animation Studio</p>
+        <p className="kerygma-gateway-kicker">A Christian Passion Project</p>
         <h1 className="kerygma-gateway-logo-heading">
           <span className="visually-hidden">Kerygma Path</span>
           <span className="kerygma-gateway-logo-stack">
@@ -56,7 +56,7 @@ export default function HomePage() {
           </span>
         </h1>
         <p className="kerygma-gateway-description">
-          Kerygma Path brings the Gospel and the life of Jesus Christ to the screen through Scripture-rooted Christian animation and AI-assisted storytelling.
+          A personal creative project devoted to glorifying the Lord Jesus Christ and sharing the Gospel through Scripture-inspired animation.
         </p>
         <EnterSiteLink />
         <p className="kerygma-gateway-note">Faith · Story · Animation</p>
