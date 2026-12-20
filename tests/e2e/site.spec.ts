@@ -95,7 +95,7 @@ test("public destinations are available in the desktop menu, with working story 
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Kerygma Path");
   await expect.poll(() => page.locator(".kerygma-gateway-logo").evaluate((image) => (image as HTMLImageElement).currentSrc)).toMatch(/kerygma-path-gateway-logo-complete-480\.webp$/);
   await page.getByRole("link", { name: "Enter Site" }).click();
-  await expect(page).toHaveURL(/\/company\/$/);
+  await expect(page).toHaveURL(/\/home\/$/);
   await expect(page.getByRole("heading", { name: /Faithful to the Word/ })).toBeVisible();
   await expect(page.getByText("personal Christian passion project started by Eric Oberhausen", { exact: false })).toBeVisible();
 
@@ -637,7 +637,7 @@ test("landing gateway shows shared controls while keeping the footer hidden unti
     }
   })).toBe(true);
   await page.getByRole("link", { name: "Enter Site" }).click();
-  await expect(page).toHaveURL(/\/company\/$/);
+  await expect(page).toHaveURL(/\/home\/$/);
   await expect(page.locator(".site-header")).toHaveCSS("display", "block");
   await revealDesktopControls(page);
   await expect(page.getByRole("button", { name: "Open site menu" })).toBeVisible();
@@ -665,7 +665,7 @@ test("mobile landing gateway keeps preferences and reveals navigation only after
   await expect(page.locator(".mobile-menu-toggle")).toHaveCount(0);
 
   await page.getByRole("link", { name: "Enter Site" }).click();
-  await expect(page).toHaveURL(/\/company\/$/);
+  await expect(page).toHaveURL(/\/home\/$/);
   const mobileMenu = page.getByRole("button", { name: "Open navigation menu" });
   await expect(mobileMenu).toBeVisible();
   await mobileMenu.click();
@@ -675,7 +675,7 @@ test("mobile landing gateway keeps preferences and reveals navigation only after
 test("studio dark mode uses radiant gold details, dark readable actions and white main copy", async ({ page }) => {
   await page.addInitScript(() => window.localStorage.setItem("journey-with-jesus-theme-mode", "dark"));
   await page.goto("/home/");
-  const copy = page.locator(".kerygma-company").locator("h1, h2, h3, p, em, a, .kerygma-principle-number, .kerygma-button span");
+  const copy = page.locator(".kerygma-home").locator("h1, h2, h3, p, em, a, .kerygma-principle-number, .kerygma-button span");
   expect(await copy.count()).toBeGreaterThan(20);
   for (const element of await copy.all()) {
     const color = await element.evaluate((node) => getComputedStyle(node).color);
@@ -689,12 +689,12 @@ test("studio dark mode uses radiant gold details, dark readable actions and whit
     }
     await expect(element).toHaveCSS("animation-name", "none");
   }
-  for (const label of await page.locator(".kerygma-company .kerygma-eyebrow").all()) {
+  for (const label of await page.locator(".kerygma-home .kerygma-eyebrow").all()) {
     await expect(label).toHaveCSS("color", "rgb(255, 224, 154)");
   }
   await expect(page.locator("#mission-title")).toHaveCSS("color", "rgb(255, 255, 255)");
   await expect(page.locator("#mission-title em")).toHaveCSS("color", "rgb(255, 224, 154)");
-  await expect(page.locator(".kerygma-company-lead")).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(page.locator(".kerygma-home-lead")).toHaveCSS("color", "rgb(255, 255, 255)");
 });
 
 for (const route of ["/projects/journey-with-jesus/", "/media/", "/characters/", "/team/", "/store/", "/blog/"]) {
