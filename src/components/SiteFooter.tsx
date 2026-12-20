@@ -51,6 +51,8 @@ export function SiteFooter() {
             <Link href="/media/">Media</Link>
             <span aria-hidden="true">✦</span>
             <Link href="/studio/">Upper Room</Link>
+            <span aria-hidden="true">✦</span>
+            <a href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">Support the Project</a>
           </div>
           <div className="footer-links-row">
             <Link href="/contact/">Contact Us</Link>
