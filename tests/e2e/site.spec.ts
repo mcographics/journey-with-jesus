@@ -97,7 +97,7 @@ test("public destinations are available in the desktop menu, with working story 
   await page.getByRole("link", { name: "Enter Site" }).click();
   await expect(page).toHaveURL(/\/company\/$/);
   await expect(page.getByRole("heading", { name: /Faithful to the Word/ })).toBeVisible();
-  await expect(page.getByText("Christian animation studio devoted to sharing the Gospel", { exact: false })).toBeVisible();
+  await expect(page.getByText("personal Christian passion project started by Eric Oberhausen", { exact: false })).toBeVisible();
 
   await revealDesktopControls(page);
   const desktopMenuButton = page.getByRole("button", { name: "Open site menu" });
@@ -606,7 +606,7 @@ test("Meet the Team credits the founder and digital platform lead accurately", a
   await expect(founderCard.locator(".team-card-copy")).toBeHidden();
   await founderCard.locator("summary").click();
   await expect(founderCard.getByRole("heading", { name: "Eric Oberhausen" })).toBeVisible();
-  await expect(founderCard.locator(".team-role")).toHaveText("Founder");
+  await expect(founderCard.locator(".team-role")).toHaveText("Creator & Animator");
 
   await founderCard.locator("summary").click();
   await expect(founderCard.locator(".team-card-copy")).toBeHidden();
@@ -614,7 +614,7 @@ test("Meet the Team credits the founder and digital platform lead accurately", a
   await editorCard.locator("summary").focus();
   await page.keyboard.press("Enter");
   await expect(editorCard.getByRole("heading", { name: "Kenneth Salmon" })).toBeVisible();
-  await expect(editorCard.locator(".team-role")).toHaveText("Editor & Digital Platform Lead");
+  await expect(editorCard.locator(".team-role")).toHaveText("Website Development & Editing");
 });
 
 test("landing gateway shows shared controls while keeping the footer hidden until entering", async ({ page }) => {
@@ -704,8 +704,8 @@ for (const route of ["/projects/journey-with-jesus/", "/media/", "/characters/",
     await page.getByRole("button", { name: "Open site menu", exact: true }).click();
     const menu = page.getByRole("navigation", { name: "Primary navigation" });
     const expected = route === "/team/" || route === "/store/" || route === "/blog/"
-      ? ["Studio", "Blog", "The Word", "Journey with Jesus", "Meet the Team", "Store"]
-      : ["Studio", "Blog", "The Word", "Art Gallery", "Media", "Meet the Characters"];
+      ? ["About", "Blog", "The Word", "Journey with Jesus", "Meet the Team", "Store"]
+      : ["About", "Blog", "The Word", "Art Gallery", "Media", "Meet the Characters"];
     await expect(menu.getByRole("link")).toHaveText(expected);
   });
 }

@@ -6,12 +6,12 @@ import "./contact.css";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Contact Kerygma Path with questions, feedback, and collaboration inquiries.",
+  description: "Contact Kerygma Path with questions, feedback, or encouragement about Journey with Jesus.",
   alternates: { canonical: "/contact/" },
   openGraph: {
     images: [socialPreview],
     title: "Contact Kerygma Path",
-    description: "Get in touch with the Kerygma Path animation studio.",
+    description: "Get in touch with the people behind Journey with Jesus.",
     url: "/contact/",
   },
 };
@@ -23,7 +23,7 @@ export default function ContactPage() {
         <header className="contact-heading">
           <p className="contact-eyebrow">Kerygma Path · Stay connected</p>
           <h1>Contact <em>Us</em></h1>
-          <p>Have a question about our work, a collaboration idea, or a message for the studio? We would love to hear from you.</p>
+          <p>Have a question about Journey with Jesus, feedback, or a word of encouragement? We would love to hear from you.</p>
         </header>
         <div className="contact-layout">
           <section className="contact-card" aria-labelledby="contact-form-title">

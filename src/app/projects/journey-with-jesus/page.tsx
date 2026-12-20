@@ -59,7 +59,7 @@ export default function HomePage() {
           <p className="hero-subtitle">Experience the Gospel Through Animated Storytelling</p>
           <p className="hero-quote">“One extraordinary life. One timeless message.<br className="desktop-break" /> A journey that changes everything.”</p>
           <p className="hero-description">Journey with Jesus brings biblical narratives to life through beautiful, anime-inspired animation of the teachings, miracles, sacrifice, and resurrection of Jesus Christ.</p>
-          <p className="hero-introduction"><em>Journey with Jesus</em> is a Christian animation project from Kerygma Path. Through cinematic visuals and AI-assisted creative tools, we explore biblical storytelling and the Gospel of Jesus Christ—inviting audiences of all ages to discover Scripture.</p>
+          <p className="hero-introduction"><em>Journey with Jesus</em> is Eric Oberhausen’s Christian animation passion project. Through cinematic visuals and AI-assisted creative tools, we explore biblical storytelling and the Gospel of Jesus Christ—inviting audiences of all ages to discover Scripture.</p>
           <Link className="button button-gold" href="/media/">
             <span>Watch the Stories</span><ArrowRight aria-hidden="true" size={18} />
           </Link>
@@ -127,7 +127,7 @@ export default function HomePage() {
             <div className="section-index section-index-light"><span>02</span><i /></div>
             <p className="eyebrow">OUR MISSION</p>
             <h2 id="mission-title">More Than Animation.<br /><em>A Message of Hope.</em></h2>
-            <p>Our mission is simple: <strong>to share the Gospel of Jesus Christ through compelling visual storytelling.</strong></p>
+            <p>Our purpose is simple: <strong>to glorify the Lord Jesus Christ and share the Gospel through visual storytelling.</strong></p>
             <p>We believe creative media can help people encounter biblical stories in ways that feel personal, memorable, and meaningful.</p>
             <p>Our animated narratives seek to remain faithful to the message of Scripture while using modern creative tools to introduce its stories to a new generation.</p>
             <p className="virtue-statement"><strong>Faith. Hope. <span className="virtue-love">Love.</span> Redemption.</strong></p>

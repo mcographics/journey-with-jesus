@@ -27,10 +27,10 @@ for (const path of paths) {
   assert(!meta("robots")?.includes("noindex"), `${path}: public page excluded`);
   const graph = [...document.querySelectorAll('script[type="application/ld+json"]')]
     .flatMap((script) => JSON.parse(script.textContent)["@graph"] ?? []);
-  const organization = graph.find((node) => node["@type"] === "Organization");
+  const creator = graph.find((node) => node["@type"] === "Person");
   const website = graph.find((node) => node["@type"] === "WebSite");
-  assert(organization && website, `${path}: missing structured data`);
-  assert.equal(website.publisher["@id"], organization["@id"], path);
+  assert(creator && website, `${path}: missing structured data`);
+  assert.equal(website.creator["@id"], creator["@id"], path);
 }
 const sitemap = await readFile("out/sitemap.xml", "utf8");
 for (const path of paths) assert(sitemap.includes(`<loc>${origin}${path}</loc>`), path);

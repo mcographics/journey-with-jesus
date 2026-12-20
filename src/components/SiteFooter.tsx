@@ -31,10 +31,10 @@ export function SiteFooter() {
           <NewsletterSignup />
           <div className="footer-message">
             <p className="footer-note">Faith · Scripture · Story</p>
-            <div className="footer-security" aria-label="Studio sign-in security">
+            <div className="footer-security" aria-label="Upper Room sign-in security">
               <ShieldCheck size={16} strokeWidth={1.8} aria-hidden="true" />
               <p>
-                Studio login uses bot verification by{" "}
+                Upper Room login uses bot verification by{" "}
                 <a href="https://www.cloudflare.com/application-services/products/turnstile/" target="_blank" rel="noopener noreferrer">Cloudflare Turnstile</a>.
               </p>
             </div>
@@ -44,7 +44,7 @@ export function SiteFooter() {
           <div className="footer-links-row">
             <Link href="/">Kerygma Path</Link>
             <span aria-hidden="true">✦</span>
-            <Link href="/company/">The Studio</Link>
+            <Link href="/company/">About Kerygma Path</Link>
             <span aria-hidden="true">✦</span>
             <Link href="/projects/journey-with-jesus/">Journey with Jesus</Link>
             <span aria-hidden="true">✦</span>

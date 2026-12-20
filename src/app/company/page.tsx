@@ -7,8 +7,8 @@ import { ArrowRight, BookOpen, Sparkles } from "lucide-react";
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const metadata = pageMetadata(
-  "Christian Animation Studio",
-  "Meet Kerygma Path, a Christian animation studio using AI-assisted visual storytelling, character design and animation to bring biblical Gospel stories to life.",
+  "About Kerygma Path — A Christian Passion Project",
+  "Discover the personal Christian passion project behind Journey with Jesus, created to glorify the Lord Jesus Christ and share the Gospel through animation.",
   "/company/",
 );
 
@@ -32,22 +32,22 @@ export default function CompanyPage() {
         </div>
         <div aria-hidden="true" className="kerygma-company-hero-shade" />
         <div className="kerygma-company-hero-content">
-          <p className="kerygma-eyebrow"><span /> The Studio</p>
+          <p className="kerygma-eyebrow"><span /> About Kerygma Path</p>
           <h1 id="studio-title">
             Faithful to the Word.<br />
-            <em>Made for the screen.</em>
+            <em>To the glory of Jesus Christ.</em>
           </h1>
           <p className="kerygma-company-lead">
-            Kerygma Path is a Christian animation studio devoted to sharing the Gospel through Scripture-rooted visual storytelling about Jesus Christ.
+            Kerygma Path is a personal Christian passion project started by Eric Oberhausen out of his love for the Lord Jesus Christ and desire to share the Gospel through animation.
           </p>
           <p className="kerygma-company-supporting">
-            We use AI and a range of creative tools to develop Christian narratives from idea to animation, with Scripture and the Gospel message guiding every step.
+            Eric pursues this as a creative hobby, using AI-assisted tools to explore biblical storytelling. Our hope is that these stories encourage people to turn to Scripture and know Jesus Christ.
           </p>
           <div className="kerygma-hero-actions">
             <Link className="kerygma-button kerygma-button-gold" href="/projects/journey-with-jesus/">
               <span>Explore Our Project</span><ArrowRight aria-hidden="true" size={18} />
             </Link>
-            <a className="kerygma-text-link" href="#our-approach">Our process</a>
+            <a className="kerygma-text-link" href="#our-approach">How we create</a>
           </div>
         </div>
         <p className="kerygma-hero-caption">Scripture · Story · AI-assisted animation</p>
@@ -81,13 +81,13 @@ export default function CompanyPage() {
               <span className="kerygma-principle-number">01</span>
               <BookOpen aria-hidden="true" size={24} strokeWidth={1.4} />
               <h3>Story rooted in Scripture</h3>
-              <p>Every project begins with the biblical message it is meant to share.</p>
+              <p>Each story begins with the biblical passage and its message.</p>
             </article>
             <article className="kerygma-principle-card">
               <span className="kerygma-principle-number">02</span>
               <Sparkles aria-hidden="true" size={24} strokeWidth={1.4} />
               <h3>Visual development</h3>
-              <p>Storyboards, character design, and environments shape the visual language for every narrative.</p>
+              <p>We explore characters, settings and visual ideas as we learn and create.</p>
             </article>
             <article className="kerygma-principle-card">
               <span className="kerygma-principle-number">03</span>
@@ -102,10 +102,10 @@ export default function CompanyPage() {
       <section aria-labelledby="project-title" className="kerygma-project-section">
         <div className="kerygma-project-inner">
           <div className="kerygma-project-copy">
-            <p className="kerygma-eyebrow"><span /> Current project · 01</p>
+            <p className="kerygma-eyebrow"><span /> Our passion project</p>
             <h2 id="project-title">Journey with <em>Jesus</em></h2>
             <p>
-              An animated journey through the life, teachings, miracles, sacrifice, and resurrection of Jesus Christ. This is the first project from Kerygma Path.
+              An animated journey through the life, teachings, miracles, sacrifice and resurrection of Jesus Christ. Journey with Jesus is the creative work at the heart of Kerygma Path.
             </p>
             <Link className="kerygma-button kerygma-button-outline" href="/projects/journey-with-jesus/">
               <span>Discover the Project</span><ArrowRight aria-hidden="true" size={18} />
@@ -135,7 +135,7 @@ export default function CompanyPage() {
         <div className="kerygma-section-inner kerygma-team-invitation-inner">
           <div>
             <p className="kerygma-eyebrow"><span /> The people behind the work</p>
-            <h2 id="team-title">A small team. <em>A message worth sharing.</em></h2>
+            <h2 id="team-title">A shared love for Christ. <em>A message worth sharing.</em></h2>
           </div>
           <Link className="kerygma-button kerygma-button-gold" href="/team/">
             <span>Meet the Team</span><ArrowRight aria-hidden="true" size={18} />

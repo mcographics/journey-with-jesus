@@ -5,7 +5,7 @@ export const legalPolicies = [
     "sections": [
       {
         "heading": "Who operates this website",
-        "body": "Journey with Jesus is an independent Christian storytelling project created by Eric Oberhausen. Website development and maintenance are credited to Majestic Creations. The project is not represented as an incorporated business or registered charity."
+        "body": "Kerygma Path is the website for Journey with Jesus, a personal Christian storytelling hobby created by Eric Oberhausen to glorify Jesus Christ and share the Gospel. Website development and maintenance are credited to Majestic Creations. The project is not represented as an incorporated business or registered charity."
       },
       {
         "heading": "Information you provide",
@@ -21,7 +21,7 @@ export const legalPolicies = [
       },
       {
         "heading": "Service providers",
-        "body": "Supabase supports the website database, comment service, and contact form request processing. When contact email delivery is configured, Resend processes submitted names, email addresses, subject lines, and messages to deliver inquiries to the studio inbox; Google/Gmail then processes messages received there. GitHub Pages and related hosting or delivery services may process technical information needed to deliver the site. Embedded media, if present, may be governed by their providers' policies."
+        "body": "Supabase supports the website database, comment service, and contact form request processing. When contact email delivery is configured, Resend processes submitted names, email addresses, subject lines, and messages to deliver inquiries to the project inbox; Google/Gmail then processes messages received there. GitHub Pages and related hosting or delivery services may process technical information needed to deliver the site. Embedded media, if present, may be governed by their providers' policies."
       },
       {
         "heading": "Newsletter",
@@ -29,7 +29,7 @@ export const legalPolicies = [
       },
       {
         "heading": "Contact inquiries",
-        "body": "If you use the Contact Us form, your name, email address, subject and message are submitted to our Supabase-hosted contact function and, when enabled, delivered by Resend to the studio's Gmail inbox. Your email address is used to reply to your inquiry. We do not publish contact submissions or add you to a newsletter simply for contacting us. The form uses an anti-spam field and a one-way network fingerprint for submission limits; messages are not stored in the website database. Email records may be retained in the recipient's inbox and by delivery providers in accordance with their practices. The form is unavailable unless its delivery service is configured."
+        "body": "If you use the Contact Us form, your name, email address, subject and message are submitted to our Supabase-hosted contact function and, when enabled, delivered by Resend to the project's Gmail inbox. Your email address is used to reply to your inquiry. We do not publish contact submissions or add you to a newsletter simply for contacting us. The form uses an anti-spam field and a one-way network fingerprint for submission limits; messages are not stored in the website database. Email records may be retained in the recipient's inbox and by delivery providers in accordance with their practices. The form is unavailable unless its delivery service is configured."
       },
       {
         "heading": "Lawful bases for processing",
@@ -53,7 +53,7 @@ export const legalPolicies = [
       },
       {
         "heading": "Retention and requests",
-        "body": "Comment records may remain in the moderation system after being hidden or rejected. Contact inquiries may remain in the studio email inbox and service-provider logs until deleted under applicable practices. Specific retention periods have not yet been established. Use the Contact Us link in the footer to request review, correction, or deletion of information where applicable."
+        "body": "Comment records may remain in the moderation system after being hidden or rejected. Contact inquiries may remain in the project email inbox and service-provider logs until deleted under applicable practices. Specific retention periods have not yet been established. Use the Contact Us link in the footer to request review, correction, or deletion of information where applicable."
       },
       {
         "heading": "Your choices",
@@ -71,7 +71,7 @@ export const legalPolicies = [
     "sections": [
       {
         "heading": "About the service",
-        "body": "Journey with Jesus offers Scripture-inspired creative storytelling, animation, and moderated community discussion. The project is created by Eric Oberhausen and independently operated, with website support by Majestic Creations."
+        "body": "Kerygma Path shares Journey with Jesus, a personal Christian animation passion project offering Scripture-inspired storytelling and moderated community discussion. The project is created by Eric Oberhausen and independently operated, with website support by Majestic Creations."
       },
       {
         "heading": "Use of the website",
@@ -177,7 +177,7 @@ export const legalPolicies = [
     "sections": [
       {
         "heading": "Ownership and credits",
-        "body": "Journey with Jesus is a creative project by Eric Oberhausen. Website design, development, and maintenance are credited to Majestic Creations. Individual assets may have different creators or licensors."
+        "body": "Journey with Jesus is a personal Christian creative project by Eric Oberhausen, shared through Kerygma Path. Website design, development, and maintenance are credited to Majestic Creations. Individual assets may have different creators or licensors."
       },
       {
         "heading": "Permitted use",
