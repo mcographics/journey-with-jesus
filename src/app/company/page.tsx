@@ -52,7 +52,8 @@ export default function CompanyPage() {
             </a>
             <a className="kerygma-text-link" href="#our-approach">How we create</a>
           </div>
-        <p className="kerygma-hero-caption">Scripture · Story · AI-assisted animation</p>
+          <p className="kerygma-hero-caption">Scripture · Story · AI-assisted animation</p>
+        </div>
       </section>
 
       <section aria-labelledby="mission-title" className="kerygma-mission-section" id="our-approach">
@@ -60,9 +61,7 @@ export default function CompanyPage() {
           <div className="kerygma-section-heading">
             <p className="kerygma-eyebrow"><span /> Our purpose</p>
             <h2 id="mission-title">Stories can help the message <em>reach the heart.</em></h2>
-                      <a className="kerygma-button kerygma-button-outline" href="https://www.givesendgo.com/for-the-gospel-of-jesus-christ?s=AuJQBMjk" target="_blank" rel="noopener noreferrer">
-              <span>Support the Project</span>
-            </a>
+
           </div>
           <div className="kerygma-mission-copy">
             <p>
