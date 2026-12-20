@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("Contact Us is linked only in the shared footer and opens the contact form", async ({ page }) => {
-  await page.goto("/company/");
+  await page.goto("/home/");
   const footer = page.getByRole("navigation", { name: "Footer navigation" });
   const contact = footer.getByRole("link", { name: "Contact Us" });
   await expect(contact).toHaveCount(1);
