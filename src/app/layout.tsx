@@ -71,9 +71,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head>
-        <meta name="impact-site-verification" value="051141ba-9cb8-44fb-947f-62b50a07b636" />
-      </head>
       <body>
         <svg
           aria-hidden="true"
